@@ -1,0 +1,47 @@
+{
+  "name": "syndication",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RSS feed aggregator and curation system for macOS",
+  "main": "dist/bin/daemon.js",
+  "scripts": {
+    "build": "npm run generate-feeds && astro build",
+    "dev": "astro dev",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist",
+    "prebuild": "npm run clean",
+    "cli": "tsx bin/cli.ts",
+    "daemon": "node dist/bin/daemon.js",
+    "generate-feeds": "tsx src/scripts/fetch-feeds.ts",
+    "fetch-once": "tsx bin/daemon.ts --once",
+    "start-daemon": "npm run build && node dist/bin/daemon.js",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "rss",
+    "feed",
+    "aggregator",
+    "summarizer",
+    "claude",
+    "macos",
+    "daemon"
+  ],
+  "author": "David W. Keith",
+  "license": "MIT",
+  "dependencies": {
+    "astro": "^4.0.0",
+    "dotenv": "^16.3.1",
+    "js-yaml": "^4.1.0",
+    "node-fetch": "^3.3.2",
+    "rss-parser": "^3.12.0",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.6",
+    "@types/xml2js": "^0.4.14",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "vitest": "^1.1.0"
+  }
+}
